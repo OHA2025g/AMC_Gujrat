@@ -4,11 +4,11 @@ FROM python:3.12-slim
 WORKDIR /app
 
 # Install dependencies
-COPY requirements.txt .
+COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Application code
-COPY . .
+# Copy backend source code
+COPY backend/ .
 
 ENV PYTHONUNBUFFERED=1
 
