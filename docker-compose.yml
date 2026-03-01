@@ -1,0 +1,54 @@
+# UrbanAI - Run on localhost with Docker
+# Usage: docker compose up --build -d
+# App:  http://localhost     (frontend + /api proxied to backend)
+# API:  http://localhost:8000 (direct backend, optional)
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: urbanai-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: urbanai_dashboard
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: urbanai-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      MONGO_URL: mongodb://mongodb:27017
+      DB_NAME: urbanai_dashboard
+      JWT_SECRET: ${JWT_SECRET:-urbanai-secret-change-in-production}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        REACT_APP_BACKEND_URL: ""
+    container_name: urbanai-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongodb_data:
+    driver: local

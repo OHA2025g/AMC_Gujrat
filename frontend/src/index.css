@@ -1,0 +1,387 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+
+/* Remove Emergent branding badge */
+#emergent-badge,
+a[href*="emergent.sh"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  position: absolute !important;
+  left: -9999px !important;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 20% 95%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 215 20% 95%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 174 72% 41%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 24 95% 53%;
+    --radius: 0.5rem;
+    --chart-1: 24 95% 53%;
+    --chart-2: 174 72% 41%;
+    --chart-3: 217 91% 60%;
+    --chart-4: 48 96% 53%;
+    --chart-5: 0 84% 60%;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 19% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 19% 17%;
+    --muted-foreground: 215 16% 57%;
+    --accent: 174 72% 41%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 19% 27%;
+    --input: 217 19% 27%;
+    --ring: 24 95% 53%;
+    --chart-1: 24 95% 53%;
+    --chart-2: 174 72% 41%;
+    --chart-3: 217 91% 60%;
+    --chart-4: 48 96% 53%;
+    --chart-5: 0 84% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply dark;
+  }
+
+  body {
+    @apply bg-[#0f172a] text-slate-100 font-body antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+
+  code, pre {
+    @apply font-mono;
+  }
+}
+
+@layer components {
+  /* New White Card Style - matching Delhi Transport */
+  .card-white {
+    @apply bg-white rounded-lg shadow-sm border border-gray-100;
+  }
+
+  .card-white-hover {
+    @apply card-white hover:shadow-md transition-shadow duration-200;
+  }
+
+  /* Dashboard canvas - WoW background */
+  .dashboard-canvas {
+    background: linear-gradient(165deg, #f8fafc 0%, #f1f5f9 40%, #e2e8f0 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    position: relative;
+  }
+  .dashboard-canvas::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(249, 115, 22, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(20, 184, 166, 0.04) 0%, transparent 50%),
+      linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.02) 100%);
+    pointer-events: none;
+  }
+  .dashboard-canvas .dashboard-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Card hover lift + glow - WoW factor */
+  .card-wow {
+    @apply transition-all duration-300 ease-out;
+  }
+  .card-wow:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Stagger animation delays for grid children */
+  .stagger-1 { animation-delay: 0.05s; }
+  .stagger-2 { animation-delay: 0.1s; }
+  .stagger-3 { animation-delay: 0.15s; }
+  .stagger-4 { animation-delay: 0.2s; }
+  .stagger-5 { animation-delay: 0.25s; }
+  .stagger-6 { animation-delay: 0.3s; }
+  .stagger-7 { animation-delay: 0.35s; }
+  .stagger-8 { animation-delay: 0.4s; }
+
+  /* KPI Card with colored left border */
+  .kpi-card {
+    @apply bg-white rounded-lg shadow-sm border-l-4 p-4 relative overflow-hidden;
+  }
+
+  .kpi-card-orange {
+    @apply kpi-card border-l-orange-500;
+  }
+
+  .kpi-card-teal {
+    @apply kpi-card border-l-teal-500;
+  }
+
+  .kpi-card-blue {
+    @apply kpi-card border-l-blue-500;
+  }
+
+  .kpi-card-green {
+    @apply kpi-card border-l-emerald-500;
+  }
+
+  .kpi-card-amber {
+    @apply kpi-card border-l-amber-500;
+  }
+
+  .kpi-card-red {
+    @apply kpi-card border-l-red-500;
+  }
+
+  /* Glass card for dark sections */
+  .glass-card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-100;
+  }
+
+  .glass-card-dark {
+    @apply bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-lg;
+  }
+
+  /* Status badges */
+  .status-success {
+    @apply bg-emerald-50 text-emerald-600 border border-emerald-200;
+  }
+
+  .status-warning {
+    @apply bg-amber-50 text-amber-600 border border-amber-200;
+  }
+
+  .status-danger {
+    @apply bg-red-50 text-red-600 border border-red-200;
+  }
+
+  .status-info {
+    @apply bg-blue-50 text-blue-600 border border-blue-200;
+  }
+
+  /* Light Sidebar Style */
+  .sidebar-light {
+    @apply bg-white border-r border-gray-200;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-colors duration-200 cursor-pointer;
+  }
+
+  .nav-item-active {
+    @apply nav-item bg-orange-50 text-orange-600 font-medium;
+  }
+
+  .breadcrumb-item {
+    @apply text-slate-500 hover:text-orange-600 transition-colors duration-200 cursor-pointer text-sm;
+  }
+
+  .breadcrumb-item-active {
+    @apply text-slate-800 font-medium text-sm;
+  }
+
+  /* Data Table */
+  .data-table {
+    @apply w-full border-collapse;
+  }
+
+  .data-table th {
+    @apply bg-slate-50 text-slate-600 text-xs font-semibold uppercase tracking-wider border-b border-gray-200 py-3 px-4 text-left;
+  }
+
+  .data-table td {
+    @apply py-3 px-4 text-sm text-slate-700 border-b border-gray-100;
+  }
+
+  .data-table tr:hover td {
+    @apply bg-slate-50;
+  }
+
+  /* Inputs */
+  .input-light {
+    @apply bg-white border-gray-200 text-slate-800 placeholder:text-slate-400 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 rounded-lg;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-orange-500 hover:bg-orange-600 text-white shadow-lg shadow-orange-500/20 rounded-lg font-medium transition-colors duration-200 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-white hover:bg-slate-50 text-slate-700 border border-gray-200 rounded-lg font-medium transition-colors duration-200 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-slate-100 text-slate-600 hover:text-slate-800 rounded-lg transition-colors duration-200;
+  }
+
+  .btn-outline {
+    @apply bg-transparent hover:bg-orange-50 text-orange-600 border border-orange-500 rounded-lg font-medium transition-colors duration-200;
+  }
+
+  /* Badges */
+  .badge {
+    @apply px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply badge bg-emerald-100 text-emerald-700;
+  }
+
+  .badge-warning {
+    @apply badge bg-amber-100 text-amber-700;
+  }
+
+  .badge-danger {
+    @apply badge bg-red-100 text-red-700;
+  }
+
+  .badge-info {
+    @apply badge bg-blue-100 text-blue-700;
+  }
+
+  .badge-neutral {
+    @apply badge bg-slate-100 text-slate-600;
+  }
+
+  .badge-orange {
+    @apply badge bg-orange-100 text-orange-700;
+  }
+
+  .badge-teal {
+    @apply badge bg-teal-100 text-teal-700;
+  }
+
+  /* Scrollbar */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-slate-100;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full hover:bg-slate-400;
+  }
+
+  /* Animations */
+  .animate-stagger > * {
+    animation: fade-in-up 0.4s ease-out backwards;
+  }
+
+  .animate-stagger > *:nth-child(1) { animation-delay: 0ms; }
+  .animate-stagger > *:nth-child(2) { animation-delay: 50ms; }
+  .animate-stagger > *:nth-child(3) { animation-delay: 100ms; }
+  .animate-stagger > *:nth-child(4) { animation-delay: 150ms; }
+  .animate-stagger > *:nth-child(5) { animation-delay: 200ms; }
+  .animate-stagger > *:nth-child(6) { animation-delay: 250ms; }
+  .animate-stagger > *:nth-child(7) { animation-delay: 300ms; }
+  .animate-stagger > *:nth-child(8) { animation-delay: 350ms; }
+}
+
+@layer utilities {
+  .text-gradient-orange {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-amber-500;
+  }
+
+  .text-gradient-teal {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-teal-500 to-cyan-500;
+  }
+}
+
+/* Custom scrollbar for the entire app */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Recharts customizations */
+.recharts-tooltip-wrapper {
+  z-index: 100 !important;
+}
+
+.recharts-default-tooltip {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.recharts-tooltip-label {
+  color: #1e293b !important;
+  font-weight: 600 !important;
+}
+
+.recharts-tooltip-item {
+  color: #64748b !important;
+}
+
+/* Keyframes */
+@keyframes fade-in-up {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
