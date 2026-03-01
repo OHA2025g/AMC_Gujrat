@@ -10,7 +10,7 @@ RUN yarn install --frozen-lockfile 2>/dev/null || npm ci --legacy-peer-deps 2>/d
 COPY . .
 
 # Same-origin: frontend uses /api; nginx will proxy to backend
-ARG REACT_APP_BACKEND_URL=
+ARG REACT_APP_BACKEND_URL=amc.demoapi.agrayianailabs.com
 ENV REACT_APP_BACKEND_URL=$REACT_APP_BACKEND_URL
 
 RUN yarn build 2>/dev/null || npm run build
